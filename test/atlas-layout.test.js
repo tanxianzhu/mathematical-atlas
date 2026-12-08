@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {groupRelations,needsGate} from '../atlas-layout.js';
+test('multi-condition logic is grouped, analogies are not implications',()=>{assert.equal(needsGate({type:'联合',from:['a']}),true);assert.equal(needsGate({type:'推导',from:['a','b']}),true);assert.equal(needsGate({type:'辨析',from:['a','b']}),false);assert.equal(needsGate({type:'生产线',from:['a','b']}),false)});
+test('groups preserve every relation and original identifiers',()=>{let n=new Map([['a',{section:'12.1'}],['b',{section:'12.4'}]]);let r=[{id:'r1',from:['a']},{id:'r2',from:['b']}];assert.deepEqual(groupRelations(r,n,'grouped').flatMap(g=>g.relations.map(x=>x.id)),['r1','r2'])});
