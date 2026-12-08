@@ -1,0 +1,1 @@
+{"name":"mathematical-atlas","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build","test":"node --test"},"dependencies":{"dompurify":"^3.3.1","katex":"^0.16.27","marked":"^17.0.1"},"devDependencies":{"vite":"^6.4.1"}}
